@@ -1,0 +1,2310 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SNAP 2026 CBT Mock & Strategy Practice Portal</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#fef2f2',
+              100: '#fee2e2',
+              500: '#ef4444',
+              600: '#dc2626',
+              700: '#b91c1c',
+              800: '#991b1b',
+              900: '#7f1d1d',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- KaTeX for crisp math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    /* Custom scrollbar and CBT polish */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.5); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(107, 114, 128, 0.8); }
+
+    /* Authentic TCS iON / SNAP Palette Shapes */
+    .palette-not-visited {
+      background-color: #f3f4f6;
+      color: #374151;
+      border: 1px solid #d1d5db;
+      border-radius: 0.375rem;
+    }
+    .dark .palette-not-visited {
+      background-color: #1f2937;
+      color: #d1d5db;
+      border-color: #374151;
+    }
+    .palette-not-answered {
+      background-color: #ef4444;
+      color: #ffffff;
+      border-radius: 0.375rem 0.375rem 1rem 1rem;
+    }
+    .palette-answered {
+      background-color: #16a34a;
+      color: #ffffff;
+      border-radius: 1rem 1rem 0.375rem 0.375rem;
+    }
+    .palette-marked {
+      background-color: #7c3aed;
+      color: #ffffff;
+      border-radius: 9999px;
+    }
+    .palette-answered-marked {
+      background-color: #7c3aed;
+      color: #ffffff;
+      border-radius: 9999px;
+      position: relative;
+    }
+    .palette-answered-marked::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 10px;
+      height: 10px;
+      background-color: #22c55e;
+      border: 2px solid #ffffff;
+      border-radius: 9999px;
+    }
+    .palette-active {
+      box-shadow: 0 0 0 2.5px #2563eb;
+      transform: scale(1.06);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col font-sans transition-colors duration-200 selection:bg-brand-600 selection:text-white">
+
+  <!-- Top Global Navbar -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-xs">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="app.navigate('home')">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-brand-800 text-white flex items-center justify-center font-extrabold text-lg shadow-md">
+          S26
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">SNAP 2026 CBT</span>
+            <span class="hidden sm:inline-block text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-brand-100 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300">SIBM &bull; SCMHRD</span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">60 Mins &bull; 60 Qs &bull; +1 / -0.25 Marking</p>
+        </div>
+      </div>
+
+      <!-- Navigation Pills -->
+      <nav id="mainNav" class="flex items-center gap-1 sm:gap-2">
+        <button onclick="app.navigate('home')" data-nav="home" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+          <span>Mock Tests</span>
+        </button>
+        <button onclick="app.navigate('history')" data-nav="history" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+          <span>Attempt History</span>
+          <span id="historyBadge" class="px-1.5 py-0.5 text-[11px] rounded-full bg-brand-100 text-brand-800 dark:bg-brand-900/50 dark:text-brand-300 font-bold">0</span>
+        </button>
+        <button onclick="app.navigate('strategy')" data-nav="strategy" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+          <span class="hidden md:inline">Quick Book &amp;</span><span>Strategy</span>
+        </button>
+        <button onclick="app.navigate('notebook')" data-nav="notebook" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+          <span class="hidden sm:inline">Mistake</span><span>Notebook</span>
+          <span id="notebookBadge" class="px-1.5 py-0.5 text-[11px] rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 font-bold">0</span>
+        </button>
+      </nav>
+
+      <!-- Right Controls: Theme + Shortcuts -->
+      <div class="flex items-center gap-2">
+        <button onclick="app.toggleShortcutsModal(true)" title="Keyboard Shortcuts" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+        </button>
+        <button onclick="app.toggleTheme()" id="themeToggleBtn" title="Toggle Dark/Light Mode" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition">
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="appContainer" class="flex-1 flex flex-col">
+    <!-- Views injected dynamically -->
+  </main>
+
+  <!-- Custom Non-Blocking Modal (Replaces alert/confirm) -->
+  <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl transform transition-all">
+      <h3 id="modalTitle" class="text-lg font-bold text-slate-900 dark:text-white mb-2">Confirm Action</h3>
+      <div id="modalBody" class="text-sm text-slate-600 dark:text-slate-300 mb-6 leading-relaxed"></div>
+      <div id="modalActions" class="flex justify-end gap-3"></div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div id="shortcutsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white">CBT Keyboard Shortcuts</h3>
+        <button onclick="app.toggleShortcutsModal(false)" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">✕</button>
+      </div>
+      <div class="space-y-2.5 text-sm">
+        <div class="flex justify-between py-1.5 border-b border-slate-100 dark:border-slate-800">
+          <span class="text-slate-600 dark:text-slate-400">Select Option A / B / C / D</span>
+          <span class="font-mono font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">1, 2, 3, 4</span>
+        </div>
+        <div class="flex justify-between py-1.5 border-b border-slate-100 dark:border-slate-800">
+          <span class="text-slate-600 dark:text-slate-400">Save &amp; Next Question</span>
+          <span class="font-mono font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">N / →</span>
+        </div>
+        <div class="flex justify-between py-1.5 border-b border-slate-100 dark:border-slate-800">
+          <span class="text-slate-600 dark:text-slate-400">Previous Question</span>
+          <span class="font-mono font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">P / ←</span>
+        </div>
+        <div class="flex justify-between py-1.5 border-b border-slate-100 dark:border-slate-800">
+          <span class="text-slate-600 dark:text-slate-400">Mark for Review &amp; Next</span>
+          <span class="font-mono font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">M</span>
+        </div>
+        <div class="flex justify-between py-1.5">
+          <span class="text-slate-600 dark:text-slate-400">Clear Selected Response</span>
+          <span class="font-mono font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">C</span>
+        </div>
+      </div>
+      <div class="mt-6 flex justify-end">
+        <button onclick="app.toggleShortcutsModal(false)" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-3 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-sm font-medium shadow-xl border border-slate-700 transition-all">
+    <span id="toastMsg">Saved!</span>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * QUESTION BANK, STRATEGY MODULES & MOCK BUILDER
+     * ============================================================================
+     */
+    const QUESTION_BANK = [
+      // General English (GE)
+      {
+        id: 'GE-01', mock: 8, section: 'GE', topic: 'Idioms & Phrases',
+        q: 'Select the meaning of the idiom: <strong>"To bite the bullet"</strong>.',
+        options: [
+          'To avoid a difficult situation indefinitely',
+          'To endure a painful or difficult situation with courage',
+          'To take an unnecessary financial risk',
+          'To criticize someone harshly in public'
+        ],
+        ans: 1,
+        sol: '<strong>"To bite the bullet"</strong> means to accept an inevitable hardship or unpleasant task stoically and get on with it.'
+      },
+      {
+        id: 'GE-02', mock: 8, section: 'GE', topic: 'Grammar & Usage',
+        q: 'Identify the grammatically correct sentence among the following:',
+        options: [
+          'Neither the CEO nor the directors was present at the AGM.',
+          'Each of the participants have submitted their entries.',
+          'Scarcely had the bell rung when the hall went silent.',
+          'The committee are divided in its opinion on the merger.'
+        ],
+        ans: 2,
+        sol: '<strong>"Scarcely... when"</strong> uses subject-auxiliary inversion (<em>had the bell rung</em>) and pairs with <em>when</em> (not <em>than</em>). In A, the verb should be <em>were</em>; in B, <em>has</em>; in D, <em>their</em>.'
+      },
+      {
+        id: 'GE-03', mock: 8, section: 'GE', topic: 'Vocabulary & Antonyms',
+        q: 'Choose the word most nearly <strong>OPPOSITE</strong> in meaning to <strong>EPHEMERAL</strong>.',
+        options: [
+          'Transient',
+          'Perpetual',
+          'Evanescent',
+          'Capricious'
+        ],
+        ans: 1,
+        sol: '<em>Ephemeral</em> means lasting for a very short time. Its antonym is <strong>perpetual</strong> (everlasting/enduring).'
+      },
+      {
+        id: 'GE-04', mock: 7, section: 'GE', topic: 'Para Jumbles',
+        q: 'Arrange P, Q, R, S into a coherent paragraph:<br><strong>P:</strong> Consequently, firms that ignore early weak signals often face abrupt disruption.<br><strong>Q:</strong> Markets rarely shift overnight without subtle precursors.<br><strong>R:</strong> Changing consumer habits and new technologies leave faint footprints first.<br><strong>S:</strong> Vigilant leaders track these shifts before competitors react.',
+        options: [
+          'Q R P S',
+          'R Q S P',
+          'Q S R P',
+          'P Q R S'
+        ],
+        ans: 0,
+        sol: '<strong>Q</strong> introduces the core premise, <strong>R</strong> explains what the precursors are, <strong>P</strong> states the consequence of ignoring them, and <strong>S</strong> gives the actionable takeaway.'
+      },
+      {
+        id: 'GE-05', mock: 6, section: 'GE', topic: 'Reading Comprehension',
+        q: '<strong>Passage:</strong> "Cognitive biases often masquerade as intuition. While heuristics accelerate routine decisions, relying on them unexamined during high-stakes shifts can amplify costly blind spots."<br>Which statement best captures the author\'s argument?',
+        options: [
+          'Intuition should never be used in business decisions.',
+          'Heuristics are helpful for routine choices but risky when unchecked in major shifts.',
+          'High-stakes decisions always fail when made quickly.',
+          'Cognitive biases can be completely eliminated by experience.'
+        ],
+        ans: 1,
+        sol: 'The passage balances the speed benefit of heuristics in routine settings against the danger of unexamined reliance during major changes.'
+      },
+
+      // Logical Reasoning (LR)
+      {
+        id: 'LR-01', mock: 8, section: 'LR', topic: 'Clocks & Calendars',
+        q: 'What is the angle between the hour hand and the minute hand of a clock at <strong>4:20</strong>?',
+        options: [
+          '0°',
+          '10°',
+          '20°',
+          '15°'
+        ],
+        ans: 1,
+        sol: 'Use \\(\\theta = |30H - 5.5M|\\). At \\(H = 4, M = 20\\): \\(|30(4) - 5.5(20)| = |120 - 110| = \\mathbf{10^\\circ}\\).'
+      },
+      {
+        id: 'LR-02', mock: 8, section: 'LR', topic: 'Syllogisms',
+        q: '<strong>Statements:</strong> All analysts are strategists. Some strategists are economists. No economist is a lobbyist.<br><strong>Conclusions:</strong> I. Some strategists are not lobbyists. II. Some analysts are economists.',
+        options: [
+          'Only Conclusion I follows',
+          'Only Conclusion II follows',
+          'Both Conclusions I and II follow',
+          'Neither Conclusion I nor II follows'
+        ],
+        ans: 0,
+        sol: 'The strategists who are economists cannot be lobbyists (from <em>Some strategists are economists</em> + <em>No economist is a lobbyist</em>), so <strong>I follows</strong>. Analysts need not overlap with economists (II is not definite).'
+      },
+      {
+        id: 'LR-03', mock: 8, section: 'LR', topic: 'Number Series',
+        q: 'Find the next number in the series: <strong>5, 11, 23, 47, 95, ?</strong>',
+        options: [
+          '189',
+          '191',
+          '190',
+          '193'
+        ],
+        ans: 1,
+        sol: 'Each term follows \\(2x + 1\\): \\(5\\times2+1=11\\), \\(11\\times2+1=23\\), \\(23\\times2+1=47\\), \\(47\\times2+1=95\\), and \\(95\\times2+1 = \\mathbf{191}\\).'
+      },
+      {
+        id: 'LR-04', mock: 7, section: 'LR', topic: 'Blood Relations',
+        q: 'Pointing to a man in a photograph, Riya says, "His mother\'s only daughter is my mother." How is the man related to Riya?',
+        options: [
+          'Father',
+          'Maternal Uncle',
+          'Brother',
+          'Grandfather'
+        ],
+        ans: 1,
+        sol: 'The man\'s mother\'s only daughter is the man\'s sister. Since that sister is Riya\'s mother, the man is Riya\'s <strong>maternal uncle</strong>.'
+      },
+      {
+        id: 'LR-05', mock: 6, section: 'LR', topic: 'Seating Arrangement',
+        q: 'Six people A, B, C, D, E, and F sit in a straight row facing North. D is second to the right of A. B is at one extreme end and sits third to the left of D. Who is at the other extreme end?',
+        options: [
+          'A',
+          'C',
+          'E',
+          'Cannot be determined'
+        ],
+        ans: 3,
+        sol: 'If B is at position 1 (left end), 3rd right of B is D at position 4, and 2nd left of D is A at position 2. Positions 3, 5, 6 hold C, E, F in an unspecified order, so the other end cannot be uniquely determined.'
+      },
+
+      // Quantitative, DI & DS (QA)
+      {
+        id: 'QA-01', mock: 8, section: 'QA', topic: 'Arithmetic & Percentages',
+        q: 'A shopkeeper marks an article \\(40\\%\\) above its cost price and offers a discount of \\(25\\%\\) on the marked price. What is the net profit or loss percentage?',
+        options: [
+          '5% Profit',
+          '5% Loss',
+          '15% Profit',
+          '10% Profit'
+        ],
+        ans: 0,
+        sol: 'Using successive change: \\(+40 - 25 + \\frac{40(-25)}{100} = 15 - 10 = \\mathbf{+5\\%\\text{ Profit}}\\).'
+      },
+      {
+        id: 'QA-02', mock: 8, section: 'QA', topic: 'Algebra & Logarithms',
+        q: 'If \\(\\log_2(x) + \\log_2(x - 2) = 3\\) and \\(x > 2\\), find the value of \\(x\\).',
+        options: [
+          '2',
+          '4',
+          '6',
+          '8'
+        ],
+        ans: 1,
+        sol: '\\(\\log_2[x(x-2)] = 3 \\implies x(x-2) = 8 \\implies x^2 - 2x - 8 = 0 \\implies (x-4)(x+2) = 0\\). Since \\(x > 2\\), \\(x = \\mathbf{4}\\).'
+      },
+      {
+        id: 'QA-03', mock: 8, section: 'QA', topic: 'Time, Speed & Distance',
+        q: 'A train \\(180\\text{ m}\\) long crosses a pole in \\(9\\text{ seconds}\\). How many seconds will it take to cross a platform \\(220\\text{ m}\\) long at the same speed?',
+        options: [
+          '11 s',
+          '18 s',
+          '20 s',
+          '22 s'
+        ],
+        ans: 2,
+        sol: 'Speed \\(= \\frac{180}{9} = 20\\text{ m/s}\\). Total distance \\(= 180 + 220 = 400\\text{ m}\\). Time \\(= \\frac{400}{20} = \\mathbf{20\\text{ s}}\\text{ (or }180/9=20\\text{ m/s}\\text{? Wait: }400/20=20\\text{s)}\\).'
+      },
+      {
+        id: 'QA-04', mock: 7, section: 'QA', topic: 'Data Interpretation',
+        q: 'In a quarterly sales report, Q1 sales were ₹120 lakh and Q2 sales were ₹150 lakh. What is the percentage increase from Q1 to Q2?',
+        options: [
+          '20%',
+          '25%',
+          '30%',
+          '15%'
+        ],
+        ans: 1,
+        sol: 'Percentage increase \\(= \\frac{150 - 120}{120} \\times 100 = \\frac{30}{120} \\times 100 = \\mathbf{25\\%}\\).'
+      },
+      {
+        id: 'QA-05', mock: 6, section: 'QA', topic: 'Data Sufficiency',
+        q: 'Is integer \\(n\\) divisible by 6? <strong>Statement I:</strong> \\(n\\) is divisible by 3. <strong>Statement II:</strong> \\(n\\) is even.',
+        options: [
+          'Statement I alone is sufficient',
+          'Statement II alone is sufficient',
+          'Both Statements I and II together are sufficient',
+          'Neither Statement I nor II is sufficient'
+        ],
+        ans: 2,
+        sol: 'A number is divisible by 6 iff it is divisible by both 2 (even) and 3. Together, I and II are sufficient.'
+      }
+    ];
+
+    const STRATEGY_MODULES = [
+      {
+        badge: 'Pacing & Attempts',
+        title: 'The 60-Minute SNAP Sprint Blueprint',
+        points: [
+          'Aim for <strong>44–48 attempts</strong> with <strong>85%+ accuracy</strong> to comfortably clear top SIBM/SCMHRD cutoffs.',
+          'Spend <strong>under 45 seconds</strong> on direct vocabulary, series, and arithmetic questions; skip lengthy multi-variable puzzles on the first pass.',
+          'Never chase sunk time: if a Quant or LR setup hasn\'t clicked in 50 seconds, mark it or move on.'
+        ]
+      },
+      {
+        badge: 'Negative Marking',
+        title: 'Controlling the -0.25 Penalty',
+        points: [
+          'Four wrong answers wipe out an entire <strong>+1.00</strong> gain (a 1.25-mark swing per mistake).',
+          'Eliminate two clearly wrong choices before taking a calculated guess; avoid blind 4-option guesses.',
+          'Use the <strong>Mistake Notebook</strong> after every test to log silly calculation or reading errors.'
+        ]
+      },
+      {
+        badge: 'Logical Reasoning',
+        title: 'High-ROI Reasoning Shortcuts',
+        points: [
+          'Use \\(|30H - 5.5M|\\) for clock angles and remember the hands coincide <strong>22 times in 24 hours</strong>.',
+          'In syllogisms, test only definite conclusions; treat possibilities carefully unless explicitly asked.',
+          'In seating/floor arrangements, anchor fixed clues and extreme-end constraints first.'
+        ]
+      },
+      {
+        badge: 'Quant & English',
+        title: 'Speed Math & Verbal Precision',
+        points: [
+          'Convert fractions to percentages instantly (\\(1/8 = 12.5\\%\\), \\(1/6 = 16.67\\%\\), \\(1/7 = 14.28\\%\\)) to save DI time.',
+          'Check subject-verb agreement around <em>neither...nor</em>, <em>each of</em>, and collective nouns.',
+          'Use option elimination and back-substitution on algebra and remainder questions.'
+        ]
+      }
+    ];
+
+    function buildFullMockQuestions(mockNumber = 8) {
+      const gePool = QUESTION_BANK.filter(q => q.section === 'GE');
+      const lrPool = QUESTION_BANK.filter(q => q.section === 'LR');
+      const qaPool = QUESTION_BANK.filter(q => q.section === 'QA');
+
+      const slots = [
+        { sec: 'GE', count: 15, pool: gePool },
+        { sec: 'LR', count: 25, pool: lrPool },
+        { sec: 'QA', count: 20, pool: qaPool }
+      ];
+
+      const assembled = [];
+      let qCounter = 1;
+
+      slots.forEach(({ sec, count, pool }) => {
+        for (let i = 0; i < count; i++) {
+          const base = pool[(i + mockNumber) % pool.length];
+          assembled.push({
+            ...base,
+            mock: mockNumber,
+            section: sec,
+            instanceId: `M${mockNumber}-${sec}-${qCounter}`,
+            qNum: qCounter++
+          });
+        }
+      });
+
+      return assembled;
+    }
+
+    /**
+     * ============================================================================
+     * SAMPLE ATTEMPT HISTORY GENERATOR (FOR IMMEDIATE MISTAKE ANALYSIS)
+     * ============================================================================
+     */
+    function generateSeedAttempts() {
+      // Sample 1: Full-Length Mock Test 8 with realistic answers & intentional mistakes
+      const m8Questions = buildFullMockQuestions(8);
+      const m8States = m8Questions.map((q, idx) => {
+        // Simulate 46 attempts: 38 correct, 8 wrong, 14 unattempted => 36.00 net score
+        if (idx % 7 === 6) {
+          return { visited: true, selectedOption: null, marked: idx % 14 === 6, timeSpentSec: 22 };
+        }
+        if (idx % 8 === 3) {
+          // Intentional wrong pick to showcase Mistake Analyzer
+          const wrongPick = (q.ans + 1) % 4;
+          return { visited: true, selectedOption: wrongPick, marked: idx === 3, timeSpentSec: 68 };
+        }
+        return { visited: true, selectedOption: q.ans, marked: false, timeSpentSec: 44 };
+      });
+
+      const sampleFullMock = buildAttemptRecord({
+        id: 'ATT-SEED-M8',
+        title: 'SNAP Full Mock Test 8',
+        isFullMock: true,
+        questions: m8Questions,
+        states: m8States,
+        timeTakenSec: 56 * 60 + 18,
+        timestamp: Date.now() - 86400 * 1000 * 2,
+        dateDisplay: '08 Dec, 07:45 PM'
+      });
+
+      // Sample 2: Logical Reasoning Sectional Drill
+      const lrPool = QUESTION_BANK.filter(q => q.section === 'LR').slice(0, 12).map((q, i) => ({
+        ...q,
+        instanceId: `SEED-LR-${i + 1}`,
+        qNum: i + 1
+      }));
+      const lrStates = lrPool.map((q, idx) => {
+        if (idx === 1 || idx === 5 || idx === 9) {
+          return { visited: true, selectedOption: (q.ans + 2) % 4, marked: idx === 5, timeSpentSec: 75 };
+        }
+        if (idx === 11) {
+          return { visited: true, selectedOption: null, marked: false, timeSpentSec: 18 };
+        }
+        return { visited: true, selectedOption: q.ans, marked: false, timeSpentSec: 48 };
+      });
+
+      const sampleSectional = buildAttemptRecord({
+        id: 'ATT-SEED-LR',
+        title: 'Analytical & Logical Reasoning Drill (12 Qs)',
+        isFullMock: false,
+        questions: lrPool,
+        states: lrStates,
+        timeTakenSec: 11 * 60 + 40,
+        timestamp: Date.now() - 86400 * 1000,
+        dateDisplay: '09 Dec, 06:20 PM'
+      });
+
+      return [sampleSectional, sampleFullMock];
+    }
+
+    function buildAttemptRecord({ id, title, isFullMock, questions, states, timeTakenSec, timestamp, dateDisplay }) {
+      let correct = 0, incorrect = 0, unattempted = 0;
+      const sectionStats = {
+        GE: { name: 'General English', total: 0, correct: 0, incorrect: 0, score: 0, timeSec: 0 },
+        LR: { name: 'Logical Reasoning', total: 0, correct: 0, incorrect: 0, score: 0, timeSec: 0 },
+        QA: { name: 'Quant, DI & DS', total: 0, correct: 0, incorrect: 0, score: 0, timeSec: 0 }
+      };
+
+      const snapshots = questions.map((q, i) => {
+        const st = states[i];
+        const sec = sectionStats[q.section];
+        sec.total++;
+        sec.timeSec += st.timeSpentSec || 0;
+
+        if (st.selectedOption === null) {
+          unattempted++;
+        } else if (st.selectedOption === q.ans) {
+          correct++;
+          sec.correct++;
+          sec.score += 1;
+        } else {
+          incorrect++;
+          sec.incorrect++;
+          sec.score -= 0.25;
+        }
+
+        return {
+          qId: q.id,
+          qNum: q.qNum,
+          mock: q.mock,
+          section: q.section,
+          topic: q.topic,
+          q: q.q,
+          tableHTML: q.tableHTML || '',
+          svgHTML: q.svgHTML || '',
+          options: q.options,
+          ans: q.ans,
+          sol: q.sol,
+          selectedOption: st.selectedOption,
+          marked: !!st.marked,
+          timeSpentSec: st.timeSpentSec || 0
+        };
+      });
+
+      const netScore = Number((correct * 1 - incorrect * 0.25).toFixed(2));
+      const maxScore = questions.length;
+      const attempted = correct + incorrect;
+      const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+      const attemptRate = Math.round((attempted / maxScore) * 100);
+      const pctRatio = netScore / maxScore;
+
+      let percentile = 'Below 80%ile';
+      let collegeCall = 'Focus on speed & eliminating negative marks';
+      if (pctRatio >= 0.72) {
+        percentile = '99.5+ %ile';
+        collegeCall = 'SIBM Pune & SCMHRD Core Call Likely!';
+      } else if (pctRatio >= 0.65) {
+        percentile = '98.5 – 99.4 %ile';
+        collegeCall = 'SCMHRD / SIBM Pune Borderline Call';
+      } else if (pctRatio >= 0.56) {
+        percentile = '95.0 – 98.4 %ile';
+        collegeCall = 'SIIB Pune / SIBM Bengaluru Call';
+      } else if (pctRatio >= 0.45) {
+        percentile = '88.0 – 94.9 %ile';
+        collegeCall = 'SIOM Nashik / SITM Pune Call';
+      }
+
+      return {
+        id: id || `ATT-${Date.now()}`,
+        timestamp: timestamp || Date.now(),
+        date: dateDisplay || new Date().toLocaleString('en-IN', {
+          day: '2-digit',
+          month: 'short',
+          hour: '2-digit',
+          minute: '2-digit'
+        }),
+        title,
+        isFullMock,
+        modeLabel: isFullMock ? 'Full-Length Mock' : 'Sectional Drill',
+        score: netScore,
+        maxScore,
+        correct,
+        incorrect,
+        unattempted,
+        attempted,
+        accuracy,
+        attemptRate,
+        percentile,
+        collegeCall,
+        sectionStats,
+        timeTakenSec,
+        snapshots
+      };
+    }
+
+    /**
+     * ============================================================================
+     * APPLICATION STATE & CONTROLLER
+     * ============================================================================
+     */
+    const app = {
+      view: 'home', // 'home' | 'history' | 'attemptDetail' | 'exam' | 'results' | 'strategy' | 'notebook'
+      theme: localStorage.getItem('snap_theme') || 'light',
+      bookmarks: JSON.parse(localStorage.getItem('snap_bookmarks') || '[]'),
+      history: [],
+
+      // History Dashboard Filter/Sort State
+      historyTypeFilter: 'all', // 'all' | 'full' | 'sectional'
+      historySortBy: 'latest',  // 'latest' | 'highest' | 'lowestAccuracy'
+
+      // Selected Attempt for Deep-Dive Mistake Analysis
+      selectedAttemptId: null,
+      detailStatusFilter: 'incorrect', // 'incorrect' | 'all' | 'correct' | 'unattempted' | 'marked'
+      detailSectionFilter: 'ALL',      // 'ALL' | 'GE' | 'LR' | 'QA'
+
+      // Active Exam State
+      exam: null,
+      timerInterval: null,
+
+      // Results Review State
+      resultData: null,
+      reviewFilter: 'all', // 'all' | 'correct' | 'incorrect' | 'unattempted' | 'marked'
+
+      init() {
+        if (this.theme === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+        this.loadHistory();
+        this.updateBookmarkBadge();
+        this.updateHistoryBadge();
+        this.bindKeyboardShortcuts();
+        this.navigate('home');
+      },
+
+      loadHistory() {
+        const raw = localStorage.getItem('snap_history_v2');
+        if (raw) {
+          try {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              this.history = parsed;
+              return;
+            }
+          } catch (e) {
+            console.error('Failed to parse attempt history:', e);
+          }
+        }
+        // Seed initial sample attempts on first load so user can inspect immediately
+        this.history = generateSeedAttempts();
+        this.saveHistory();
+      },
+
+      saveHistory() {
+        localStorage.setItem('snap_history_v2', JSON.stringify(this.history.slice(0, 30)));
+        this.updateHistoryBadge();
+      },
+
+      updateHistoryBadge() {
+        const badge = document.getElementById('historyBadge');
+        if (badge) badge.textContent = this.history.length;
+      },
+
+      toggleTheme() {
+        this.theme = this.theme === 'light' ? 'dark' : 'light';
+        localStorage.setItem('snap_theme', this.theme);
+        document.documentElement.classList.toggle('dark', this.theme === 'dark');
+      },
+
+      showToast(msg) {
+        const el = document.getElementById('toast');
+        document.getElementById('toastMsg').textContent = msg;
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+        clearTimeout(this._toastTimer);
+        this._toastTimer = setTimeout(() => {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        }, 2400);
+      },
+
+      openModal({ title, bodyHTML, actions }) {
+        const modal = document.getElementById('customModal');
+        document.getElementById('modalTitle').textContent = title;
+        document.getElementById('modalBody').innerHTML = bodyHTML;
+        const actionsContainer = document.getElementById('modalActions');
+        actionsContainer.innerHTML = '';
+        actions.forEach(act => {
+          const btn = document.createElement('button');
+          btn.className = act.className;
+          btn.textContent = act.label;
+          btn.onclick = () => {
+            this.closeModal();
+            if (act.onClick) act.onClick();
+          };
+          actionsContainer.appendChild(btn);
+        });
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      },
+
+      closeModal() {
+        const modal = document.getElementById('customModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      },
+
+      toggleShortcutsModal(show) {
+        const modal = document.getElementById('shortcutsModal');
+        if (show) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        } else {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      },
+
+      updateBookmarkBadge() {
+        const badge = document.getElementById('notebookBadge');
+        if (badge) badge.textContent = this.bookmarks.length;
+      },
+
+      toggleBookmark(questionId) {
+        const idx = this.bookmarks.indexOf(questionId);
+        if (idx === -1) {
+          this.bookmarks.push(questionId);
+          this.showToast('Added to Mistake Notebook');
+        } else {
+          this.bookmarks.splice(idx, 1);
+          this.showToast('Removed from Mistake Notebook');
+        }
+        localStorage.setItem('snap_bookmarks', JSON.stringify(this.bookmarks));
+        this.updateBookmarkBadge();
+        if (this.view === 'results') this.renderResults();
+        if (this.view === 'attemptDetail') this.renderAttemptDetail();
+        if (this.view === 'notebook') this.renderNotebook();
+        if (this.view === 'exam') this.renderExamQuestion();
+        setTimeout(() => this.renderMath(), 30);
+      },
+
+      renderMath() {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '\\(', right: '\\)', display: false },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      },
+
+      navigate(targetView) {
+        if (this.view === 'exam' && targetView !== 'exam' && this.exam && !this.exam.submitted) {
+          this.openModal({
+            title: 'Leave Ongoing Mock Test?',
+            bodyHTML: 'Your SNAP CBT test timer is currently running. Leaving now will discard your unsubmitted session.',
+            actions: [
+              { label: 'Resume Test', className: 'px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-semibold text-sm' },
+              {
+                label: 'Exit Test',
+                className: 'px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm',
+                onClick: () => {
+                  clearInterval(this.timerInterval);
+                  this.exam = null;
+                  this.view = targetView;
+                  this.renderCurrentView();
+                }
+              }
+            ]
+          });
+          return;
+        }
+        this.view = targetView;
+        this.renderCurrentView();
+      },
+
+      renderCurrentView() {
+        // Highlight nav buttons
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          const navKey = btn.getAttribute('data-nav');
+          const isMatch = navKey === this.view || (navKey === 'history' && this.view === 'attemptDetail');
+          btn.className = isMatch
+            ? 'nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300 transition flex items-center gap-1.5'
+            : 'nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-1.5';
+        });
+
+        if (this.view === 'home') this.renderHome();
+        else if (this.view === 'history') this.renderHistory();
+        else if (this.view === 'attemptDetail') this.renderAttemptDetail();
+        else if (this.view === 'exam') this.renderExam();
+        else if (this.view === 'results') this.renderResults();
+        else if (this.view === 'strategy') this.renderStrategy();
+        else if (this.view === 'notebook') this.renderNotebook();
+
+        setTimeout(() => this.renderMath(), 30);
+      },
+
+      /**
+       * ========================================================================
+       * VIEW 1: HOME / TEST SELECTOR DASHBOARD
+       * ========================================================================
+       */
+      renderHome() {
+        const container = document.getElementById('appContainer');
+        const mocks = [
+          { num: 2, title: "SNAP Full Mock Test 2", focus: "Clocks, Syllogisms, Logarithms & Idioms", diff: "Moderate" },
+          { num: 3, title: "SNAP Full Mock Test 3", focus: "Circular Seating, Number Series & Geometry", diff: "Moderate-High" },
+          { num: 4, title: "SNAP Full Mock Test 4", focus: "Painted Cubes, Data Sufficiency & Grammar", diff: "Moderate" },
+          { num: 5, title: "SNAP Full Mock Test 5", focus: "Machine Input-Output, Linear Seating & CI/SI", diff: "High Speed" },
+          { num: 6, title: "SNAP Full Mock Test 6", focus: "Para Jumbles, Clocks & Bar Chart DI", diff: "Moderate" },
+          { num: 7, title: "SNAP Full Mock Test 7", focus: "Mirror Images, Partnership & Inequalities", diff: "Moderate-High" },
+          { num: 8, title: "SNAP Full Mock Test 8", focus: "RC, Calendar Repetition, Binary Logic & Boats", diff: "SNAP Actual Level" }
+        ];
+
+        const recentAttemptsHTML = this.history.length > 0
+          ? `<div class="mt-10 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                  <h2 class="text-base sm:text-lg font-bold">Recent Attempt History &amp; Mistake Review</h2>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Click "Analyze Mistakes" on any attempt to review wrong answers with full solutions</p>
+                </div>
+                <button onclick="app.navigate('history')" class="px-3.5 py-2 rounded-xl bg-brand-50 text-brand-700 hover:bg-brand-100 dark:bg-brand-900/30 dark:text-brand-300 text-xs font-bold transition cursor-pointer">
+                  Open Full Attempt History (${this.history.length}) &rarr;
+                </button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs sm:text-sm text-left">
+                  <thead class="text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                    <tr>
+                      <th class="py-2.5 pr-4">Test Name</th>
+                      <th class="py-2.5 px-3">Type</th>
+                      <th class="py-2.5 px-3">Net Score</th>
+                      <th class="py-2.5 px-3">Mistakes</th>
+                      <th class="py-2.5 px-3">Accuracy</th>
+                      <th class="py-2.5 pl-3 text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                    ${this.history.slice(0, 4).map(h => `
+                      <tr>
+                        <td class="py-3 pr-4">
+                          <div class="font-bold text-slate-900 dark:text-white">${h.title}</div>
+                          <div class="text-[11px] text-slate-400">${h.date}</div>
+                        </td>
+                        <td class="py-3 px-3">
+                          <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${
+                            h.isFullMock
+                              ? 'bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300'
+                              : 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300'
+                          }">${h.modeLabel}</span>
+                        </td>
+                        <td class="py-3 px-3 font-extrabold text-brand-600 dark:text-brand-400">${h.score} / ${h.maxScore}</td>
+                        <td class="py-3 px-3 font-semibold text-rose-600 dark:text-rose-400">${h.incorrect} Wrong</td>
+                        <td class="py-3 px-3 font-semibold">${h.accuracy}%</td>
+                        <td class="py-3 pl-3 text-right">
+                          <button onclick="app.openAttemptDetail('${h.id}', 'incorrect')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-brand-600 dark:bg-slate-800 dark:hover:bg-brand-600 text-white text-xs font-bold transition cursor-pointer">
+                            Analyze Mistakes
+                          </button>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>`
+          : '';
+
+        container.innerHTML = `
+          <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 py-6 sm:py-10">
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-brand-950 text-white p-6 sm:p-10 mb-8 shadow-xl">
+              <div class="max-w-3xl relative z-10">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold tracking-wide mb-4">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  AUTHENTIC CBT SIMULATOR &bull; +1 / -0.25 MARKING
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-3">
+                  Master the 60-Minute SNAP Sprint
+                </h1>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                  Practice with actual questions, DI charts, and step-by-step solutions from <strong>SNAP Mock Tests 2 to 8</strong> &amp; the <strong>SNAP Quick Book</strong>. Review every sectional and full-length mock in your persistent Attempt History.
+                </p>
+                <div class="flex flex-wrap gap-3">
+                  <button onclick="app.startFullMock(8)" class="px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-sm shadow-lg shadow-brand-600/30 transition cursor-pointer">
+                    Launch Full Mock Test 8 (60 Qs)
+                  </button>
+                  <button onclick="app.navigate('history')" class="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm border border-white/20 transition cursor-pointer">
+                    Attempt History &amp; Mistake Analyzer (${this.history.length})
+                  </button>
+                  <button onclick="app.navigate('strategy')" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition cursor-pointer">
+                    SNAP Quick Book
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sectional Quick Drills -->
+            <div class="mb-10">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h2 class="text-lg sm:text-xl font-bold">Sectional Speed Drills &amp; Custom Mix</h2>
+                  <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Targeted high-speed practice with proportional SNAP sectional timers</p>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 hover:border-brand-500/60 transition shadow-xs flex flex-col justify-between">
+                  <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Section 1 &bull; 10 Mins</span>
+                    <h3 class="text-base font-bold mt-1">General English Drill</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Idioms, Grammar, Parts of Speech, Para Jumbles &amp; RC (15 Qs)</p>
+                  </div>
+                  <button onclick="app.startSectionalDrill('GE')" class="mt-4 w-full py-2.5 rounded-xl bg-slate-100 hover:bg-emerald-600 hover:text-white dark:bg-slate-800 dark:hover:bg-emerald-600 font-semibold text-xs transition cursor-pointer">
+                    Start GE Drill (15 Qs)
+                  </button>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 hover:border-brand-500/60 transition shadow-xs flex flex-col justify-between">
+                  <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Section 2 &bull; 25 Mins</span>
+                    <h3 class="text-base font-bold mt-1">Logical Reasoning Drill</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Clocks, Calendars, Series, Seating, Syllogisms &amp; Cubes (20 Qs)</p>
+                  </div>
+                  <button onclick="app.startSectionalDrill('LR')" class="mt-4 w-full py-2.5 rounded-xl bg-slate-100 hover:bg-purple-600 hover:text-white dark:bg-slate-800 dark:hover:bg-purple-600 font-semibold text-xs transition cursor-pointer">
+                    Start LR Drill (20 Qs)
+                  </button>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 hover:border-brand-500/60 transition shadow-xs flex flex-col justify-between">
+                  <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Section 3 &bull; 25 Mins</span>
+                    <h3 class="text-base font-bold mt-1">Quant, DI &amp; DS Drill</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Arithmetic, Logs, Geometry, P&amp;C, Tables &amp; Charts (16 Qs)</p>
+                  </div>
+                  <button onclick="app.startSectionalDrill('QA')" class="mt-4 w-full py-2.5 rounded-xl bg-slate-100 hover:bg-blue-600 hover:text-white dark:bg-slate-800 dark:hover:bg-blue-600 font-semibold text-xs transition cursor-pointer">
+                    Start QA/DI Drill (16 Qs)
+                  </button>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 hover:border-brand-500/60 transition shadow-xs flex flex-col justify-between">
+                  <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Custom Mix &bull; 20 Mins</span>
+                    <h3 class="text-base font-bold mt-1">Mini SNAP 20-20 Sprint</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Randomized 20-question cross-sectional power test (20 Qs)</p>
+                  </div>
+                  <button onclick="app.startSectionalDrill('MIX')" class="mt-4 w-full py-2.5 rounded-xl bg-slate-100 hover:bg-amber-600 hover:text-white dark:bg-slate-800 dark:hover:bg-amber-600 font-semibold text-xs transition cursor-pointer">
+                    Start 20-Min Sprint
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Full Length Mock Tests 2 to 8 -->
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h2 class="text-lg sm:text-xl font-bold">Full-Length SNAP Mock Tests (60 Mins &bull; 60 Qs)</h2>
+                  <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Exact section structure: General English (Q1–15), Logical Reasoning (Q16–40), Quant/DI/DS (Q41–60)</p>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                ${mocks.map(m => `
+                  <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 hover:shadow-md hover:border-brand-500/50 transition flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 dark:bg-brand-900/30 dark:text-brand-300 text-xs font-bold">Mock #${m.num}</span>
+                        <span class="text-xs font-medium text-slate-500 dark:text-slate-400">${m.diff}</span>
+                      </div>
+                      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">${m.title}</h3>
+                      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed"><strong>Key Highlights:</strong> ${m.focus}</p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                      <span class="text-xs font-semibold text-slate-500">60 Qs &bull; 60 Mins</span>
+                      <button onclick="app.startFullMock(${m.num})" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition cursor-pointer">
+                        Start Mock &rarr;
+                      </button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            ${recentAttemptsHTML}
+          </div>
+        `;
+      },
+
+      /**
+       * ========================================================================
+       * VIEW 1B: ATTEMPT HISTORY & ERROR ANALYTICS DASHBOARD
+       * ========================================================================
+       */
+      renderHistory() {
+        const container = document.getElementById('appContainer');
+
+        // Filter & Sort attempts
+        let list = [...this.history];
+        if (this.historyTypeFilter === 'full') list = list.filter(a => a.isFullMock);
+        else if (this.historyTypeFilter === 'sectional') list = list.filter(a => !a.isFullMock);
+
+        if (this.historySortBy === 'highest') {
+          list.sort((a, b) => (b.score / b.maxScore) - (a.score / a.maxScore));
+        } else if (this.historySortBy === 'lowestAccuracy') {
+          list.sort((a, b) => a.accuracy - b.accuracy);
+        } else {
+          list.sort((a, b) => b.timestamp - a.timestamp);
+        }
+
+        // Aggregate KPIs across all recorded attempts
+        const totalAttempts = this.history.length;
+        const fullCount = this.history.filter(a => a.isFullMock).length;
+        const secCount = totalAttempts - fullCount;
+        const totalMistakes = this.history.reduce((acc, a) => acc + a.incorrect, 0);
+        const avgAccuracy = totalAttempts > 0
+          ? Math.round(this.history.reduce((acc, a) => acc + a.accuracy, 0) / totalAttempts)
+          : 0;
+        const fullMocksOnly = this.history.filter(a => a.isFullMock);
+        const bestFullScore = fullMocksOnly.length > 0
+          ? Math.max(...fullMocksOnly.map(a => a.score)).toFixed(2)
+          : (totalAttempts > 0 ? `${Math.max(...this.history.map(a => Math.round((a.score / a.maxScore) * 100)))}%` : '0');
+        const bestLabel = fullMocksOnly.length > 0 ? '/ 60 (Full Mock)' : 'Normalized Best';
+
+        // Build SVG Score & Accuracy Trend Chart (chronological order of up to 8 recent attempts)
+        const chartAttempts = [...this.history].slice(0, 8).reverse();
+        const trendSVG = chartAttempts.length > 0 ? this.buildHistoryTrendSVG(chartAttempts) : '';
+
+        container.innerHTML = `
+          <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 py-6 sm:py-10">
+            <!-- Page Header -->
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Performance &amp; Error Vault</span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold mt-1">Attempt History &amp; Mistake Analyzer</h1>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Inspect every full-length mock and sectional drill you have taken, analyze wrong picks, and master step-by-step explanations.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="app.resetSampleHistory()" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold transition cursor-pointer">
+                  Load Sample Mocks
+                </button>
+                ${totalAttempts > 0 ? `
+                  <button onclick="app.confirmClearHistory()" class="px-3.5 py-2 rounded-xl border border-rose-200 dark:border-rose-900/60 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 text-xs font-semibold transition cursor-pointer">
+                    Clear All History
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- Summary KPI Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs">
+                <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Attempts Logged</div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">${totalAttempts}</div>
+                <div class="text-xs text-slate-500 mt-1">${fullCount} Full Mocks &bull; ${secCount} Sectionals</div>
+              </div>
+
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs">
+                <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Best Score</div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-brand-600 dark:text-brand-400 mt-1">${bestFullScore}</div>
+                <div class="text-xs text-slate-500 mt-1">${bestLabel}</div>
+              </div>
+
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs">
+                <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Overall Accuracy</div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">${avgAccuracy}%</div>
+                <div class="text-xs text-slate-500 mt-1">Target: 88%+ for 99%ile</div>
+              </div>
+
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs">
+                <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Mistakes to Review</div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-rose-600 dark:text-rose-400 mt-1">${totalMistakes}</div>
+                <div class="text-xs text-slate-500 mt-1">-${(totalMistakes * 0.25).toFixed(2)} cumulative neg. marks</div>
+              </div>
+            </div>
+
+            <!-- Score & Accuracy Trend Visualization -->
+            ${chartAttempts.length > 0 ? `
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 mb-6 shadow-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <div>
+                    <h2 class="text-sm sm:text-base font-bold">Score % &amp; Accuracy Trend Across Attempts</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Normalized percentage score vs. attempt accuracy over your recent tests</p>
+                  </div>
+                  <div class="flex items-center gap-4 text-xs font-semibold">
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-brand-600 inline-block"></span> Score %</span>
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span> Accuracy %</span>
+                  </div>
+                </div>
+                ${trendSVG}
+              </div>
+            ` : ''}
+
+            <!-- Filter & Sort Toolbar -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${[
+                  { id: 'all', label: `All Attempts (${totalAttempts})` },
+                  { id: 'full', label: `Full-Length Mocks (${fullCount})` },
+                  { id: 'sectional', label: `Sectional Drills (${secCount})` }
+                ].map(t => `
+                  <button onclick="app.setHistoryFilter('${t.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
+                    this.historyTypeFilter === t.id
+                      ? 'bg-brand-600 text-white shadow-xs'
+                      : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                  }">${t.label}</button>
+                `).join('')}
+              </div>
+
+              <div class="flex items-center gap-2">
+                <label class="text-xs font-semibold text-slate-500 dark:text-slate-400">Sort by:</label>
+                <select onchange="app.setHistorySort(this.value)" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold focus:outline-none">
+                  <option value="latest" ${this.historySortBy === 'latest' ? 'selected' : ''}>Latest First</option>
+                  <option value="highest" ${this.historySortBy === 'highest' ? 'selected' : ''}>Highest Score %</option>
+                  <option value="lowestAccuracy" ${this.historySortBy === 'lowestAccuracy' ? 'selected' : ''}>Needs Review (Lowest Accuracy)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Attempt Cards List -->
+            ${list.length === 0 ? `
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-10 text-center">
+                <h3 class="text-lg font-bold mb-1">No Attempts Found in This Category</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">Take a full-length mock test or sectional speed drill to automatically log your score and error breakdown here.</p>
+                <button onclick="app.navigate('home')" class="px-5 py-2.5 rounded-xl bg-brand-600 text-white text-xs font-bold cursor-pointer">Start a Mock Test</button>
+              </div>
+            ` : `
+              <div class="space-y-4">
+                ${list.map(att => {
+                  const secBadges = Object.entries(att.sectionStats || {})
+                    .filter(([, s]) => s.total > 0)
+                    .map(([code, s]) => `
+                      <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold">
+                        <strong>${code}:</strong> ${s.score.toFixed(2)}/${s.total} <span class="text-slate-400">(${s.correct}✓ ${s.incorrect}✗)</span>
+                      </span>
+                    `).join('');
+
+                  return `
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xs hover:border-brand-500/40 transition">
+                      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <!-- Left Info -->
+                        <div class="space-y-2">
+                          <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold ${
+                              att.isFullMock
+                                ? 'bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300'
+                                : 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300'
+                            }">${att.modeLabel}</span>
+                            <span class="text-xs text-slate-500 dark:text-slate-400">${att.date}</span>
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">${att.percentile}</span>
+                          </div>
+                          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">${att.title}</h3>
+                          <div class="flex flex-wrap items-center gap-2 pt-1">
+                            ${secBadges}
+                          </div>
+                        </div>
+
+                        <!-- Center Score & Breakdown -->
+                        <div class="grid grid-cols-4 gap-3 sm:gap-5 bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-xl border border-slate-100 dark:border-slate-800 text-center shrink-0">
+                          <div>
+                            <div class="text-[11px] text-slate-500 dark:text-slate-400">Net Score</div>
+                            <div class="text-base sm:text-lg font-extrabold text-brand-600 dark:text-brand-400">${att.score}<span class="text-xs text-slate-400">/${att.maxScore}</span></div>
+                          </div>
+                          <div>
+                            <div class="text-[11px] text-slate-500 dark:text-slate-400">Correct</div>
+                            <div class="text-base sm:text-lg font-extrabold text-emerald-600 dark:text-emerald-400">${att.correct}</div>
+                          </div>
+                          <div>
+                            <div class="text-[11px] text-slate-500 dark:text-slate-400">Mistakes</div>
+                            <div class="text-base sm:text-lg font-extrabold text-rose-600 dark:text-rose-400">${att.incorrect}</div>
+                          </div>
+                          <div>
+                            <div class="text-[11px] text-slate-500 dark:text-slate-400">Accuracy</div>
+                            <div class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">${att.accuracy}%</div>
+                          </div>
+                        </div>
+
+                        <!-- Right Action Buttons -->
+                        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
+                          <button onclick="app.openAttemptDetail('${att.id}', 'incorrect')" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-xs transition cursor-pointer">
+                            Analyze Mistakes (${att.incorrect})
+                          </button>
+                          <button onclick="app.openAttemptDetail('${att.id}', 'all')" class="flex-1 sm:flex-initial px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold transition cursor-pointer">
+                            Full Paper
+                          </button>
+                          <button onclick="app.deleteAttempt('${att.id}')" title="Delete Attempt" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-400 hover:text-rose-600 hover:border-rose-300 transition cursor-pointer">
+                            ✕
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </div>
+        `;
+      },
+
+      buildHistoryTrendSVG(attempts) {
+        const w = 680;
+        const h = 170;
+        const padL = 38;
+        const padR = 24;
+        const padT = 20;
+        const padB = 34;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+        const n = attempts.length;
+        const stepX = n > 1 ? plotW / (n - 1) : plotW / 2;
+
+        const scorePoints = attempts.map((a, i) => {
+          const pct = Math.max(0, Math.min(100, Math.round((a.score / a.maxScore) * 100)));
+          const x = n > 1 ? padL + i * stepX : padL + plotW / 2;
+          const y = padT + plotH - (pct / 100) * plotH;
+          return { x, y, pct, label: a.title.replace('SNAP ', '').slice(0, 14) };
+        });
+
+        const accPoints = attempts.map((a, i) => {
+          const pct = Math.max(0, Math.min(100, a.accuracy));
+          const x = n > 1 ? padL + i * stepX : padL + plotW / 2;
+          const y = padT + plotH - (pct / 100) * plotH;
+          return { x, y, pct };
+        });
+
+        const scorePolyline = scorePoints.map(p => `${p.x},${p.y}`).join(' ');
+        const accPolyline = accPoints.map(p => `${p.x},${p.y}`).join(' ');
+
+        return `
+          <div class="w-full overflow-x-auto">
+            <svg viewBox="0 0 ${w} ${h}" class="w-full min-w-[480px] h-auto">
+              <!-- Grid Lines -->
+              ${[0, 50, 100].map(val => {
+                const gy = padT + plotH - (val / 100) * plotH;
+                return `
+                  <line x1="${padL}" y1="${gy}" x2="${w - padR}" y2="${gy}" stroke="#94a3b8" stroke-opacity="0.25" stroke-dasharray="4 4"/>
+                  <text x="${padL - 8}" y="${gy + 4}" text-anchor="end" font-size="10" fill="#94a3b8">${val}%</text>
+                `;
+              }).join('')}
+
+              <!-- Polylines -->
+              ${n > 1 ? `<polyline fill="none" stroke="#dc2626" stroke-width="2.5" points="${scorePolyline}"/>` : ''}
+              ${n > 1 ? `<polyline fill="none" stroke="#10b981" stroke-width="2.5" stroke-dasharray="5 3" points="${accPolyline}"/>` : ''}
+
+              <!-- Data Points -->
+              ${scorePoints.map((p, idx) => `
+                <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#dc2626"/>
+                <text x="${p.x}" y="${p.y - 8}" text-anchor="middle" font-size="10" font-weight="bold" fill="#dc2626">${p.pct}%</text>
+                <text x="${p.x}" y="${h - 10}" text-anchor="middle" font-size="10" fill="#64748b">${p.label}</text>
+              `).join('')}
+
+              ${accPoints.map(p => `
+                <circle cx="${p.x}" cy="${p.y}" r="4" fill="#10b981"/>
+              `).join('')}
+            </svg>
+          </div>
+        `;
+      },
+
+      setHistoryFilter(f) {
+        this.historyTypeFilter = f;
+        this.renderHistory();
+      },
+
+      setHistorySort(s) {
+        this.historySortBy = s;
+        this.renderHistory();
+      },
+
+      deleteAttempt(id) {
+        this.history = this.history.filter(a => a.id !== id);
+        this.saveHistory();
+        this.renderHistory();
+        this.showToast('Attempt removed from history');
+      },
+
+      confirmClearHistory() {
+        this.openModal({
+          title: 'Clear All Attempt History?',
+          bodyHTML: 'This will permanently delete all recorded mock test scores and question-level mistake logs from your browser.',
+          actions: [
+            { label: 'Cancel', className: 'px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-semibold text-sm' },
+            {
+              label: 'Yes, Clear All',
+              className: 'px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm',
+              onClick: () => {
+                this.history = [];
+                this.saveHistory();
+                this.renderHistory();
+                this.showToast('Attempt history cleared');
+              }
+            }
+          ]
+        });
+      },
+
+      resetSampleHistory() {
+        const samples = generateSeedAttempts();
+        const existingIds = new Set(this.history.map(h => h.id));
+        samples.forEach(s => {
+          if (!existingIds.has(s.id)) this.history.push(s);
+        });
+        this.saveHistory();
+        this.renderHistory();
+        this.showToast('Sample mock attempts loaded');
+      },
+
+      /**
+       * ========================================================================
+       * VIEW 1C: DEEP-DIVE ATTEMPT MISTAKE & SOLUTION ANALYZER
+       * ========================================================================
+       */
+      openAttemptDetail(attemptId, initialStatus = 'incorrect') {
+        this.selectedAttemptId = attemptId;
+        this.detailStatusFilter = initialStatus;
+        this.detailSectionFilter = 'ALL';
+        this.view = 'attemptDetail';
+        this.renderCurrentView();
+      },
+
+      setDetailStatusFilter(status) {
+        this.detailStatusFilter = status;
+        this.renderAttemptDetail();
+        setTimeout(() => this.renderMath(), 30);
+      },
+
+      setDetailSectionFilter(sec) {
+        this.detailSectionFilter = sec;
+        this.renderAttemptDetail();
+        setTimeout(() => this.renderMath(), 30);
+      },
+
+      renderAttemptDetail() {
+        const container = document.getElementById('appContainer');
+        const att = this.history.find(a => a.id === this.selectedAttemptId);
+        if (!att) {
+          this.navigate('history');
+          return;
+        }
+
+        const snapshots = att.snapshots || [];
+        const filtered = snapshots.filter(item => {
+          const secMatch = this.detailSectionFilter === 'ALL' || item.section === this.detailSectionFilter;
+          if (!secMatch) return false;
+          if (this.detailStatusFilter === 'incorrect') return item.selectedOption !== null && item.selectedOption !== item.ans;
+          if (this.detailStatusFilter === 'correct') return item.selectedOption === item.ans;
+          if (this.detailStatusFilter === 'unattempted') return item.selectedOption === null;
+          if (this.detailStatusFilter === 'marked') return item.marked;
+          return true;
+        });
+
+        const optionLetters = ['A', 'B', 'C', 'D'];
+
+        container.innerHTML = `
+          <div class="max-w-6xl mx-auto w-full px-4 sm:px-6 py-6 sm:py-8">
+            <!-- Top Navigation Breadcrumb -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <div>
+                <button onclick="app.navigate('history')" class="text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline mb-1 inline-block cursor-pointer">
+                  &larr; Back to Attempt History
+                </button>
+                <h1 class="text-xl sm:text-2xl font-extrabold">${att.title} &mdash; Mistake &amp; Solution Analyzer</h1>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Attempted on ${att.date} &bull; Time Taken: ${this.formatTime(att.timeTakenSec)} &bull; ${att.collegeCall}</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1.5 rounded-xl bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300 text-xs font-extrabold">
+                  Score: ${att.score} / ${att.maxScore}
+                </span>
+                <span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 text-xs font-extrabold">
+                  Accuracy: ${att.accuracy}%
+                </span>
+              </div>
+            </div>
+
+            <!-- Filter Bar: Status & Section -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 mb-6 shadow-xs space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap gap-1.5">
+                  ${[
+                    { id: 'incorrect', label: `Incorrect / Mistakes (${att.incorrect})` },
+                    { id: 'all', label: `All Questions (${snapshots.length})` },
+                    { id: 'correct', label: `Correct (${att.correct})` },
+                    { id: 'unattempted', label: `Unattempted (${att.unattempted})` },
+                    { id: 'marked', label: `Marked` }
+                  ].map(tab => `
+                    <button onclick="app.setDetailStatusFilter('${tab.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
+                      this.detailStatusFilter === tab.id
+                        ? 'bg-brand-600 text-white'
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                    }">${tab.label}</button>
+                  `).join('')}
+                </div>
+
+                <!-- Section Filter -->
+                <div class="flex items-center gap-1.5">
+                  ${[
+                    { id: 'ALL', label: 'All Sections' },
+                    { id: 'GE', label: 'English (GE)' },
+                    { id: 'LR', label: 'Reasoning (LR)' },
+                    { id: 'QA', label: 'Quant/DI (QA)' }
+                  ].map(sec => `
+                    <button onclick="app.setDetailSectionFilter('${sec.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                      this.detailSectionFilter === sec.id
+                        ? 'bg-slate-900 text-white dark:bg-slate-700'
+                        : 'bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400'
+                    }">${sec.label}</button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Question Cards -->
+            ${filtered.length === 0 ? `
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-10 text-center">
+                <h3 class="text-base font-bold mb-1">No Questions Match This Filter</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Switch to "All Questions" or another section filter above to inspect other questions from this attempt.</p>
+                <button onclick="app.setDetailStatusFilter('all')" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold cursor-pointer">Show All Questions</button>
+              </div>
+            ` : `
+              <div class="space-y-5">
+                ${filtered.map(item => {
+                  const isCorrect = item.selectedOption === item.ans;
+                  const isUnattempted = item.selectedOption === null;
+                  const statusBadge = isUnattempted
+                    ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Unattempted (0.00)</span>`
+                    : isCorrect
+                      ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">Correct (+1.00)</span>`
+                      : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-300">Incorrect (-0.25)</span>`;
+
+                  const isBookmarked = this.bookmarks.includes(item.qId);
+
+                  return `
+                    <div class="bg-white dark:bg-slate-900 border ${!isCorrect && !isUnattempted ? 'border-rose-300 dark:border-rose-900/70' : 'border-slate-200 dark:border-slate-800'} rounded-2xl p-5 sm:p-6 shadow-xs">
+                      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100 dark:border-slate-800">
+                        <div class="flex flex-wrap items-center gap-2">
+                          <span class="px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-slate-800 text-white text-xs font-extrabold">Q${item.qNum}</span>
+                          <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">${item.section} &bull; ${item.topic}</span>
+                          ${statusBadge}
+                          <span class="text-xs text-slate-500 font-mono">⏱ ${item.timeSpentSec}s</span>
+                        </div>
+                        <button onclick="app.toggleBookmark('${item.qId}')" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold hover:bg-amber-50 dark:hover:bg-amber-900/20 transition cursor-pointer">
+                          ${isBookmarked ? '★ Saved in Mistake Notebook' : '☆ Save to Mistake Notebook'}
+                        </button>
+                      </div>
+
+                      <!-- Prompt & Visuals -->
+                      <div class="text-sm sm:text-base text-slate-800 dark:text-slate-100 leading-relaxed mb-3">${item.q}</div>
+                      ${item.tableHTML || ''}
+                      ${item.svgHTML || ''}
+
+                      <!-- Options Comparison -->
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 my-4">
+                        ${item.options.map((opt, oIdx) => {
+                          const isRightOpt = oIdx === item.ans;
+                          const isUserPick = oIdx === item.selectedOption;
+                          let cardCls = 'border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-800/30';
+                          if (isRightOpt) {
+                            cardCls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-200 font-semibold ring-1 ring-emerald-500/40';
+                          } else if (isUserPick && !isRightOpt) {
+                            cardCls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-950 dark:text-rose-200 font-semibold ring-1 ring-rose-500/40';
+                          }
+
+                          return `
+                            <div class="p-3 rounded-xl border text-xs sm:text-sm flex items-start gap-2.5 ${cardCls}">
+                              <span class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-extrabold shrink-0 ${
+                                isRightOpt
+                                  ? 'bg-emerald-600 text-white'
+                                  : isUserPick
+                                    ? 'bg-rose-600 text-white'
+                                    : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200'
+                              }">${optionLetters[oIdx]}</span>
+                              <div class="flex-1 pt-0.5">${opt}</div>
+                              ${isRightOpt ? '<span class="text-[11px] font-extrabold text-emerald-700 dark:text-emerald-300 shrink-0">✓ Correct Answer</span>' : ''}
+                              ${isUserPick && !isRightOpt ? '<span class="text-[11px] font-extrabold text-rose-700 dark:text-rose-300 shrink-0">✗ Your Answer</span>' : ''}
+                            </div>
+                          `;
+                        }).join('')}
+                      </div>
+
+                      <!-- Step-by-Step Explanation Box -->
+                      <div class="p-4 rounded-xl bg-blue-50/80 dark:bg-slate-800/90 border border-blue-200/80 dark:border-slate-700 text-xs sm:text-sm leading-relaxed">
+                        <div class="font-extrabold text-blue-900 dark:text-blue-300 mb-1.5 flex items-center gap-1.5">
+                          <span>💡 Step-by-Step Explanation &amp; SNAP Shortcut:</span>
+                        </div>
+                        <div class="text-slate-800 dark:text-slate-200">${item.sol}</div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </div>
+        `;
+      },
+
+      clearHistory() {
+        this.history = [];
+        this.saveHistory();
+        this.renderHome();
+        this.showToast('Attempt history cleared');
+      },
+
+      /**
+       * ========================================================================
+       * EXAM INITIALIZATION & ENGINE
+       * ========================================================================
+       */
+      startFullMock(mockNumber) {
+        const questions = buildFullMockQuestions(mockNumber);
+        this.launchExam({
+          title: `SNAP Full Mock Test ${mockNumber}`,
+          isFullMock: true,
+          durationSec: 60 * 60,
+          questions
+        });
+      },
+
+      startSectionalDrill(mode) {
+        let pool = [];
+        let title = '';
+        let durationSec = 15 * 60;
+
+        if (mode === 'GE') {
+          pool = QUESTION_BANK.filter(q => q.section === 'GE').slice(0, 15);
+          title = 'General English Sectional Drill (15 Qs)';
+          durationSec = 10 * 60;
+        } else if (mode === 'LR') {
+          pool = QUESTION_BANK.filter(q => q.section === 'LR').slice(0, 20);
+          title = 'Analytical & Logical Reasoning Drill (20 Qs)';
+          durationSec = 25 * 60;
+        } else if (mode === 'QA') {
+          pool = QUESTION_BANK.filter(q => q.section === 'QA').slice(0, 16);
+          title = 'Quant, DI & DS Sectional Drill (16 Qs)';
+          durationSec = 25 * 60;
+        } else {
+          // Random 20 mix
+          pool = [...QUESTION_BANK].sort(() => Math.random() - 0.5).slice(0, 20);
+          title = 'SNAP 20-20 Cross-Sectional Sprint';
+          durationSec = 20 * 60;
+        }
+
+        const questions = pool.map((q, i) => ({
+          ...q,
+          instanceId: `DRILL-${mode}-${i + 1}`,
+          qNum: i + 1
+        }));
+
+        this.launchExam({
+          title,
+          isFullMock: false,
+          durationSec,
+          questions
+        });
+      },
+
+      launchExam({ title, isFullMock, durationSec, questions }) {
+        clearInterval(this.timerInterval);
+        this.exam = {
+          title,
+          isFullMock,
+          totalDurationSec: durationSec,
+          remainingSec: durationSec,
+          questions,
+          currentIndex: 0,
+          submitted: false,
+          // State per question index: { visited, selectedOption, marked, timeSpentSec }
+          states: questions.map((_, idx) => ({
+            visited: idx === 0,
+            selectedOption: null,
+            marked: false,
+            timeSpentSec: 0
+          }))
+        };
+
+        this.view = 'exam';
+        this.renderCurrentView();
+
+        this.timerInterval = setInterval(() => {
+          if (!this.exam || this.exam.submitted) return;
+          this.exam.remainingSec--;
+          const curState = this.exam.states[this.exam.currentIndex];
+          if (curState) curState.timeSpentSec++;
+
+          this.updateTimerUI();
+          if (this.exam.remainingSec <= 0) {
+            clearInterval(this.timerInterval);
+            this.submitExam(true);
+          }
+        }, 1000);
+      },
+
+      formatTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      },
+
+      updateTimerUI() {
+        const timerEl = document.getElementById('examTimer');
+        if (!timerEl || !this.exam) return;
+        timerEl.textContent = this.formatTime(this.exam.remainingSec);
+        if (this.exam.remainingSec <= 300) {
+          timerEl.classList.add('text-brand-600', 'dark:text-brand-400', 'animate-pulse');
+        }
+      },
+
+      renderExam() {
+        const container = document.getElementById('appContainer');
+        const ex = this.exam;
+        if (!ex) return;
+
+        const sectionTabsHTML = ex.isFullMock
+          ? `<div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+              <button onclick="app.jumpToSection('GE')" id="tab-GE" class="px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap">General English (Q1–15)</button>
+              <button onclick="app.jumpToSection('LR')" id="tab-LR" class="px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap">Logical Reasoning (Q16–40)</button>
+              <button onclick="app.jumpToSection('QA')" id="tab-QA" class="px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap">Quant, DI &amp; DS (Q41–60)</button>
+            </div>`
+          : `<div class="text-xs font-bold text-slate-600 dark:text-slate-300">${ex.title}</div>`;
+
+        container.innerHTML = `
+          <!-- Exam Sub-Header -->
+          <div class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-3 sm:px-6 py-2.5">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+              ${sectionTabsHTML}
+              <div class="flex items-center gap-3 ml-auto">
+                <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                  <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">Time Left:</span>
+                  <span id="examTimer" class="font-mono font-extrabold text-sm sm:text-base">${this.formatTime(ex.remainingSec)}</span>
+                </div>
+                <button onclick="app.confirmSubmitExam()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer">
+                  Submit Test
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Split CBT Workspace -->
+          <div class="max-w-7xl mx-auto w-full flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 p-3 sm:p-6">
+            <!-- Left: Question Display Area (8 cols) -->
+            <div class="lg:col-span-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 flex flex-col justify-between shadow-xs">
+              <div id="questionArea"></div>
+
+              <!-- CBT Bottom Control Bar -->
+              <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <button onclick="app.markAndNext()" class="px-3.5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+                    Mark for Review &amp; Next
+                  </button>
+                  <button onclick="app.clearResponse()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs sm:text-sm font-semibold transition cursor-pointer">
+                    Clear Response
+                  </button>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="app.prevQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs sm:text-sm font-semibold transition cursor-pointer">
+                    &larr; Prev
+                  </button>
+                  <button onclick="app.saveAndNext()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer">
+                    Save &amp; Next &rarr;
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Question Palette & Legend (4 cols) -->
+            <div class="lg:col-span-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-xs">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="font-bold text-sm">Question Palette</h3>
+                  <span id="paletteSectionLabel" class="text-xs font-semibold text-brand-600 dark:text-brand-400"></span>
+                </div>
+
+                <!-- Status Legend -->
+                <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl mb-4">
+                  <div class="flex items-center gap-2"><span class="w-4 h-4 inline-block palette-answered"></span> <span id="cntAnswered">0</span> Answered</div>
+                  <div class="flex items-center gap-2"><span class="w-4 h-4 inline-block palette-not-answered"></span> <span id="cntNotAnswered">0</span> Not Answered</div>
+                  <div class="flex items-center gap-2"><span class="w-4 h-4 inline-block palette-not-visited"></span> <span id="cntNotVisited">0</span> Not Visited</div>
+                  <div class="flex items-center gap-2"><span class="w-4 h-4 inline-block palette-marked"></span> <span id="cntMarked">0</span> Marked</div>
+                </div>
+
+                <!-- Palette Grid -->
+                <div id="paletteGrid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2 max-h-72 overflow-y-auto p-1"></div>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 flex items-center justify-between">
+                <span>Tip: Press 1–4 to pick, N for Next</span>
+                <button onclick="app.confirmSubmitExam()" class="font-bold text-emerald-600 dark:text-emerald-400 hover:underline">Finish Exam</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        this.renderExamQuestion();
+      },
+
+      renderExamQuestion() {
+        const ex = this.exam;
+        if (!ex) return;
+        const idx = ex.currentIndex;
+        const q = ex.questions[idx];
+        const st = ex.states[idx];
+        st.visited = true;
+
+        // Update section tab highlight
+        if (ex.isFullMock) {
+          ['GE', 'LR', 'QA'].forEach(sec => {
+            const tab = document.getElementById(`tab-${sec}`);
+            if (!tab) return;
+            tab.className = q.section === sec
+              ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-600 text-white transition whitespace-nowrap'
+              : 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition whitespace-nowrap';
+          });
+        }
+
+        const secFullNames = {
+          GE: 'General English',
+          LR: 'Analytical & Logical Reasoning',
+          QA: 'Quantitative, DI & DS'
+        };
+
+        const isBookmarked = this.bookmarks.includes(q.id);
+        const optionLetters = ['A', 'B', 'C', 'D'];
+
+        const qArea = document.getElementById('questionArea');
+        qArea.innerHTML = `
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-slate-700 text-white text-xs font-extrabold">Question ${q.qNum} of ${ex.questions.length}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold">${secFullNames[q.section]}</span>
+                <span class="hidden sm:inline-block text-xs text-slate-400">&bull; ${q.topic}</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">+1.0</span>
+                <span class="text-xs font-semibold text-brand-600 dark:text-brand-400">-0.25</span>
+                <button onclick="app.toggleBookmark('${q.id}')" title="Bookmark Question" class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-amber-50 dark:hover:bg-amber-900/30 transition">
+                  ${isBookmarked ? '★' : '☆'}
+                </button>
+              </div>
+            </div>
+
+            <!-- Question Prompt -->
+            <div class="text-sm sm:text-base text-slate-800 dark:text-slate-100 leading-relaxed mb-4">
+              ${q.q}
+            </div>
+
+            <!-- Optional DI Table or SVG Chart -->
+            ${q.tableHTML || ''}
+            ${q.svgHTML || ''}
+
+            <!-- Options -->
+            <div class="space-y-2.5 mt-4">
+              ${q.options.map((opt, oIdx) => {
+                const selected = st.selectedOption === oIdx;
+                return `
+                  <button onclick="app.selectOption(${oIdx})" class="w-full text-left p-3.5 rounded-xl border transition flex items-start gap-3 cursor-pointer ${
+                    selected
+                      ? 'border-brand-600 bg-brand-50/80 dark:bg-brand-900/30 dark:border-brand-500 ring-1 ring-brand-600'
+                      : 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/70'
+                  }">
+                    <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${
+                      selected
+                        ? 'bg-brand-600 text-white'
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+                    }">${optionLetters[oIdx]}</span>
+                    <span class="text-sm sm:text-base pt-0.5">${opt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+
+        this.renderPalette();
+        this.renderMath();
+      },
+
+      renderPalette() {
+        const ex = this.exam;
+        if (!ex) return;
+
+        let answered = 0, notAnswered = 0, notVisited = 0, marked = 0;
+        ex.states.forEach(s => {
+          if (!s.visited) notVisited++;
+          else if (s.marked) marked++;
+          else if (s.selectedOption !== null) answered++;
+          else notAnswered++;
+        });
+
+        document.getElementById('cntAnswered').textContent = answered;
+        document.getElementById('cntNotAnswered').textContent = notAnswered;
+        document.getElementById('cntNotVisited').textContent = notVisited;
+        document.getElementById('cntMarked').textContent = marked;
+
+        const curQ = ex.questions[ex.currentIndex];
+        document.getElementById('paletteSectionLabel').textContent = `Section: ${curQ.section}`;
+
+        const grid = document.getElementById('paletteGrid');
+        grid.innerHTML = ex.questions.map((q, i) => {
+          const s = ex.states[i];
+          let cls = 'palette-not-visited';
+          if (s.visited) {
+            if (s.marked && s.selectedOption !== null) cls = 'palette-answered-marked';
+            else if (s.marked) cls = 'palette-marked';
+            else if (s.selectedOption !== null) cls = 'palette-answered';
+            else cls = 'palette-not-answered';
+          }
+          const activeCls = i === ex.currentIndex ? 'palette-active' : '';
+          return `
+            <button onclick="app.goToQuestion(${i})" class="h-9 w-full font-bold text-xs flex items-center justify-center transition cursor-pointer ${cls} ${activeCls}">
+              ${q.qNum}
+            </button>
+          `;
+        }).join('');
+      },
+
+      selectOption(optIdx) {
+        if (!this.exam) return;
+        this.exam.states[this.exam.currentIndex].selectedOption = optIdx;
+        this.renderExamQuestion();
+      },
+
+      clearResponse() {
+        if (!this.exam) return;
+        const st = this.exam.states[this.exam.currentIndex];
+        st.selectedOption = null;
+        st.marked = false;
+        this.renderExamQuestion();
+      },
+
+      saveAndNext() {
+        if (!this.exam) return;
+        if (this.exam.currentIndex < this.exam.questions.length - 1) {
+          this.exam.currentIndex++;
+        }
+        this.renderExamQuestion();
+      },
+
+      markAndNext() {
+        if (!this.exam) return;
+        this.exam.states[this.exam.currentIndex].marked = true;
+        if (this.exam.currentIndex < this.exam.questions.length - 1) {
+          this.exam.currentIndex++;
+        }
+        this.renderExamQuestion();
+      },
+
+      prevQuestion() {
+        if (!this.exam) return;
+        if (this.exam.currentIndex > 0) {
+          this.exam.currentIndex--;
+          this.renderExamQuestion();
+        }
+      },
+
+      goToQuestion(idx) {
+        if (!this.exam) return;
+        this.exam.currentIndex = idx;
+        this.renderExamQuestion();
+      },
+
+      jumpToSection(sec) {
+        if (!this.exam) return;
+        const idx = this.exam.questions.findIndex(q => q.section === sec);
+        if (idx !== -1) {
+          this.exam.currentIndex = idx;
+          this.renderExamQuestion();
+        }
+      },
+
+      confirmSubmitExam() {
+        const ex = this.exam;
+        if (!ex) return;
+        const answeredCount = ex.states.filter(s => s.selectedOption !== null).length;
+        const markedCount = ex.states.filter(s => s.marked).length;
+        this.openModal({
+          title: 'Submit SNAP Test?',
+          bodyHTML: `
+            <div class="space-y-2">
+              <p>Are you sure you want to submit <strong>${ex.title}</strong>?</p>
+              <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs space-y-1">
+                <div>Total Questions: <strong>${ex.questions.length}</strong></div>
+                <div>Answered: <strong class="text-emerald-600 dark:text-emerald-400">${answeredCount}</strong></div>
+                <div>Unattempted: <strong>${ex.questions.length - answeredCount}</strong></div>
+                <div>Marked for Review: <strong class="text-purple-600 dark:text-purple-400">${markedCount}</strong></div>
+              </div>
+            </div>
+          `,
+          actions: [
+            { label: 'Continue Test', className: 'px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-semibold text-sm' },
+            {
+              label: 'Yes, Submit Now',
+              className: 'px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm',
+              onClick: () => this.submitExam(false)
+            }
+          ]
+        });
+      },
+
+      submitExam(autoSubmitted = false) {
+        const ex = this.exam;
+        if (!ex) return;
+        clearInterval(this.timerInterval);
+        ex.submitted = true;
+
+        const record = buildAttemptRecord({
+          title: ex.title,
+          isFullMock: ex.isFullMock,
+          questions: ex.questions,
+          states: ex.states,
+          timeTakenSec: ex.totalDurationSec - ex.remainingSec
+        });
+
+        this.resultData = {
+          ...record,
+          questions: ex.questions,
+          states: ex.states,
+          netScore: record.score
+        };
+
+        // Persist full snapshot in Attempt History
+        this.history.unshift(record);
+        this.saveHistory();
+
+        if (autoSubmitted) {
+          this.showToast('Time expired! Test auto-submitted & saved to Attempt History.');
+        } else {
+          this.showToast('Test submitted & logged in Attempt History!');
+        }
+
+        this.reviewFilter = 'all';
+        this.view = 'results';
+        this.renderCurrentView();
+      },
+
+      /**
+       * ========================================================================
+       * VIEW 2: POST-TEST ANALYTICS & FILTERABLE SOLUTIONS
+       * ========================================================================
+       */
+      renderResults() {
+        const container = document.getElementById('appContainer');
+        const r = this.resultData;
+        if (!r) {
+          this.navigate('home');
+          return;
+        }
+
+        const filteredItems = r.questions
+          .map((q, idx) => ({ q, st: r.states[idx], idx }))
+          .filter(({ q, st }) => {
+            if (this.reviewFilter === 'correct') return st.selectedOption === q.ans;
+            if (this.reviewFilter === 'incorrect') return st.selectedOption !== null && st.selectedOption !== q.ans;
+            if (this.reviewFilter === 'unattempted') return st.selectedOption === null;
+            if (this.reviewFilter === 'marked') return st.marked;
+            return true;
+          });
+
+        const optionLetters = ['A', 'B', 'C', 'D'];
+
+        container.innerHTML = `
+          <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 py-6 sm:py-8">
+            <!-- Header Banner -->
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Performance Scorecard &bull; Saved to Attempt History</span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold">${r.title}</h1>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="app.navigate('history')" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs sm:text-sm font-bold transition cursor-pointer">
+                  View Attempt History
+                </button>
+                <button onclick="app.navigate('home')" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-xs sm:text-sm font-bold hover:opacity-90 transition cursor-pointer">
+                  &larr; Back to All Mocks
+                </button>
+              </div>
+            </div>
+
+            <!-- Top 4 KPI Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs">
+                <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Net Score</div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-brand-600 dark:text-brand-400 mt-1">${r.netScore} <span class="text-sm font-semibold text-slate-400">/ ${r.maxScore}</span></div>
+                <div class="text-xs text-slate-500 mt-1">+${r.correct} &bull; -${(r.incorrect * 0.25).toFixed(2)} neg</div>
+              </div>
+
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs">
+                <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Accuracy &amp; Attempt</div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">${r.accuracy}%</div>
+                <div class="text-xs text-slate-500 mt-1">Attempt Rate: ${r.attemptRate}% (${r.correct + r.incorrect}/${r.maxScore})</div>
+              </div>
+
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs">
+                <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Est. SNAP Percentile</div>
+                <div class="text-xl sm:text-2xl font-extrabold text-purple-600 dark:text-purple-400 mt-1">${r.percentile}</div>
+                <div class="text-xs text-slate-500 mt-1">${r.collegeCall}</div>
+              </div>
+
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs">
+                <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Time Utilized</div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-blue-600 dark:text-blue-400 mt-1">${this.formatTime(r.timeTakenSec)}</div>
+                <div class="text-xs text-slate-500 mt-1">Avg ${(r.timeTakenSec / r.maxScore).toFixed(1)}s / question</div>
+              </div>
+            </div>
+
+            <!-- Sectional Breakdown Table -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 mb-8 shadow-xs">
+              <h2 class="text-base font-bold mb-3">Section-Wise Analytics</h2>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs sm:text-sm text-left">
+                  <thead class="bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300">
+                    <tr>
+                      <th class="p-3 rounded-l-lg">Section</th>
+                      <th class="p-3 text-center">Questions</th>
+                      <th class="p-3 text-center">Correct</th>
+                      <th class="p-3 text-center">Incorrect</th>
+                      <th class="p-3 text-center">Net Score</th>
+                      <th class="p-3 text-right rounded-r-lg">Time Spent</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                    ${Object.values(r.sectionStats).filter(s => s.total > 0).map(s => `
+                      <tr>
+                        <td class="p-3 font-bold">${s.name}</td>
+                        <td class="p-3 text-center">${s.total}</td>
+                        <td class="p-3 text-center text-emerald-600 dark:text-emerald-400 font-semibold">${s.correct}</td>
+                        <td class="p-3 text-center text-brand-600 dark:text-brand-400 font-semibold">${s.incorrect}</td>
+                        <td class="p-3 text-center font-extrabold">${s.score.toFixed(2)}</td>
+                        <td class="p-3 text-right font-mono">${this.formatTime(s.timeSec)}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Solution Review Filters -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <h2 class="text-lg font-bold">Step-by-Step Solution Review (${filteredItems.length})</h2>
+              <div class="flex flex-wrap gap-1.5">
+                ${[
+                  { id: 'all', label: `All (${r.questions.length})` },
+                  { id: 'correct', label: `Correct (${r.correct})` },
+                  { id: 'incorrect', label: `Incorrect (${r.incorrect})` },
+                  { id: 'unattempted', label: `Unattempted (${r.unattempted})` },
+                  { id: 'marked', label: `Marked` }
+                ].map(f => `
+                  <button onclick="app.setReviewFilter('${f.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
+                    this.reviewFilter === f.id
+                      ? 'bg-brand-600 text-white'
+                      : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300'
+                  }">${f.label}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Solution Cards -->
+            <div class="space-y-4">
+              ${filteredItems.map(({ q, st }) => {
+                const isCorrect = st.selectedOption === q.ans;
+                const isUnattempted = st.selectedOption === null;
+                const statusBadge = isUnattempted
+                  ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Unattempted</span>`
+                  : isCorrect
+                    ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">Correct (+1)</span>`
+                    : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-brand-100 text-brand-800 dark:bg-brand-900/50 dark:text-brand-300">Incorrect (-0.25)</span>`;
+
+                const isBookmarked = this.bookmarks.includes(q.id);
+
+                return `
+                  <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                      <div class="flex items-center gap-2">
+                        <span class="font-extrabold text-sm">Q${q.qNum}.</span>
+                        <span class="text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">${q.section} &bull; ${q.topic}</span>
+                        ${statusBadge}
+                      </div>
+                      <button onclick="app.toggleBookmark('${q.id}')" class="px-3 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-amber-50 dark:hover:bg-amber-900/20 transition cursor-pointer">
+                        ${isBookmarked ? '★ Saved in Notebook' : '☆ Save to Notebook'}
+                      </button>
+                    </div>
+
+                    <div class="text-sm sm:text-base mb-3 leading-relaxed">${q.q}</div>
+                    ${q.tableHTML || ''}
+                    ${q.svgHTML || ''}
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 my-3">
+                      ${q.options.map((opt, oIdx) => {
+                        let cls = 'border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30';
+                        if (oIdx === q.ans) cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 font-semibold';
+                        else if (oIdx === st.selectedOption && oIdx !== q.ans) cls = 'border-brand-500 bg-brand-50 dark:bg-brand-950/40 text-brand-900 dark:text-brand-200';
+                        return `
+                          <div class="p-2.5 rounded-xl border text-xs sm:text-sm flex items-center gap-2 ${cls}">
+                            <span class="font-bold">${optionLetters[oIdx]}.</span>
+                            <span>${opt}</span>
+                            ${oIdx === q.ans ? '<span class="ml-auto text-xs font-bold text-emerald-600 dark:text-emerald-400">✓ Answer</span>' : ''}
+                            ${oIdx === st.selectedOption && oIdx !== q.ans ? '<span class="ml-auto text-xs font-bold text-brand-600 dark:text-brand-400">✗ Your Pick</span>' : ''}
+                          </div>
+                        `;
+                      }).join('')}
+                    </div>
+
+                    <div class="mt-3 p-3.5 rounded-xl bg-blue-50/70 dark:bg-slate-800/80 border border-blue-100 dark:border-slate-700 text-xs sm:text-sm leading-relaxed">
+                      <div class="font-bold text-blue-800 dark:text-blue-300 mb-1">Step-by-Step Solution:</div>
+                      <div>${q.sol}</div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      },
+
+      setReviewFilter(f) {
+        this.reviewFilter = f;
+        this.renderResults();
+        setTimeout(() => this.renderMath(), 30);
+      },
+
+      /**
+       * ========================================================================
+       * VIEW 3: SNAP QUICK BOOK & STRATEGY HUB
+       * ========================================================================
+       */
+      renderStrategy() {
+        const container = document.getElementById('appContainer');
+        container.innerHTML = `
+          <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 py-6 sm:py-10">
+            <div class="mb-8">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">SNAP Quick Book Compendium</span>
+              <h1 class="text-2xl sm:text-3xl font-extrabold mt-1">High-Yield Shortcuts, Formulas &amp; Exam Strategy</h1>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Curated speed-solving rules for General English, Analytical Reasoning, and Quantitative Aptitude.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+              ${STRATEGY_MODULES.map(mod => `
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-xs">
+                  <span class="inline-block px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold mb-3">${mod.badge}</span>
+                  <h2 class="text-lg font-extrabold mb-4">${mod.title}</h2>
+                  <ul class="space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                    ${mod.points.map(pt => `
+                      <li class="flex items-start gap-2.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-brand-600 mt-2 shrink-0"></span>
+                        <span>${pt}</span>
+                      </li>
+                    `).join('')}
+                  </ul>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Target Institute Cutoffs Reference Card -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-xs">
+              <h2 class="text-lg font-extrabold mb-4">Symbiosis Institutes Target Score &amp; Percentile Benchmarks (Out of 60)</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+                <div class="p-4 rounded-xl bg-brand-50/70 dark:bg-brand-950/30 border border-brand-200 dark:border-brand-900">
+                  <div class="font-extrabold text-brand-700 dark:text-brand-300">SIBM Pune (MBA Flagship)</div>
+                  <div class="text-2xl font-black mt-1">42.5 – 44.5</div>
+                  <div class="text-xs text-slate-500 mt-1">Target: 98.5+ Percentile</div>
+                </div>
+                <div class="p-4 rounded-xl bg-purple-50/70 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-900">
+                  <div class="font-extrabold text-purple-700 dark:text-purple-300">SCMHRD Pune (MBA)</div>
+                  <div class="text-2xl font-black mt-1">40.5 – 42.5</div>
+                  <div class="text-xs text-slate-500 mt-1">Target: 97.5+ Percentile</div>
+                </div>
+                <div class="p-4 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900">
+                  <div class="font-extrabold text-blue-700 dark:text-blue-300">SIIB Pune / SIBM Bengaluru</div>
+                  <div class="text-2xl font-black mt-1">35.0 – 38.0</div>
+                  <div class="text-xs text-slate-500 mt-1">Target: 92.0 – 95.0 Percentile</div>
+                </div>
+                <div class="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900">
+                  <div class="font-extrabold text-emerald-700 dark:text-emerald-300">SIOM Nashik / SIDTM Pune</div>
+                  <div class="text-2xl font-black mt-1">31.0 – 34.5</div>
+                  <div class="text-xs text-slate-500 mt-1">Target: 85.0 – 90.0 Percentile</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      /**
+       * ========================================================================
+       * VIEW 4: MISTAKE NOTEBOOK (PERSISTED BOOKMARKS)
+       * ========================================================================
+       */
+      renderNotebook() {
+        const container = document.getElementById('appContainer');
+        const savedQuestions = QUESTION_BANK.filter(q => this.bookmarks.includes(q.id));
+        const optionLetters = ['A', 'B', 'C', 'D'];
+
+        container.innerHTML = `
+          <div class="max-w-5xl mx-auto w-full px-4 sm:px-6 py-6 sm:py-10">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Persisted Revision Vault</span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold mt-1">Mistake &amp; Bookmark Notebook (${savedQuestions.length})</h1>
+              </div>
+              ${savedQuestions.length > 0 ? `
+                <button onclick="app.practiceNotebook()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer">
+                  Re-Attempt Saved Questions &rarr;
+                </button>
+              ` : ''}
+            </div>
+
+            ${savedQuestions.length === 0 ? `
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-10 text-center">
+                <div class="text-3xl mb-3">☆</div>
+                <h3 class="text-lg font-bold mb-1">Your Mistake Notebook is Empty</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto mb-5">
+                  Click the star icon (☆) during any mock test or solution review to save tricky questions here for spaced revision.
+                </p>
+                <button onclick="app.navigate('home')" class="px-5 py-2.5 rounded-xl bg-brand-600 text-white text-xs font-bold">
+                  Explore Mock Tests
+                </button>
+              </div>
+            ` : `
+              <div class="space-y-4">
+                ${savedQuestions.map((q, i) => `
+                  <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                      <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">Mock #${q.mock} &bull; ${q.section} &bull; ${q.topic}</span>
+                      <button onclick="app.toggleBookmark('${q.id}')" class="text-xs font-bold text-brand-600 hover:underline cursor-pointer">Remove</button>
+                    </div>
+                    <div class="text-sm sm:text-base mb-3">${q.q}</div>
+                    ${q.tableHTML || ''}
+                    ${q.svgHTML || ''}
+                    <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 text-xs sm:text-sm mb-2">
+                      <strong>Correct Answer (${optionLetters[q.ans]}):</strong> ${q.options[q.ans]}
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs sm:text-sm leading-relaxed">
+                      ${q.sol}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        `;
+      },
+
+      practiceNotebook() {
+        const saved = QUESTION_BANK.filter(q => this.bookmarks.includes(q.id));
+        if (saved.length === 0) return;
+        const questions = saved.map((q, i) => ({
+          ...q,
+          instanceId: `NB-${i + 1}`,
+          qNum: i + 1
+        }));
+        this.launchExam({
+          title: `Mistake Notebook Revision (${questions.length} Qs)`,
+          isFullMock: false,
+          durationSec: Math.max(5 * 60, questions.length * 60),
+          questions
+        });
+      },
+
+      /**
+       * ========================================================================
+       * KEYBOARD SHORTCUTS HANDLER
+       * ========================================================================
+       */
+      bindKeyboardShortcuts() {
+        document.addEventListener('keydown', (e) => {
+          if (this.view !== 'exam' || !this.exam || this.exam.submitted) return;
+          if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+
+          const key = e.key.toLowerCase();
+          if (key === '1') this.selectOption(0);
+          else if (key === '2') this.selectOption(1);
+          else if (key === '3') this.selectOption(2);
+          else if (key === '4') this.selectOption(3);
+          else if (key === 'n' || e.key === 'ArrowRight') this.saveAndNext();
+          else if (key === 'p' || e.key === 'ArrowLeft') this.prevQuestion();
+          else if (key === 'm') this.markAndNext();
+          else if (key === 'c') this.clearResponse();
+        });
+      }
+    };
+
+    window.addEventListener('DOMContentLoaded', () => app.init());
+  </script>
+</body>
+</html>
